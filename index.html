@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas, my love</title>
+<style>
+@font-face{font-family:"Bringbold";src:url("BringboldNineties.ttf") format("truetype");font-display:swap}
+:root{--red:#c20f1f;--deep:#940814;--white:#ffffff;--gold:#ffd23f}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;
+  color:var(--white);font:1.15rem/1.6 Georgia,serif;
+  background:radial-gradient(circle at 50% 35%,var(--red),var(--deep))}
+h1,h2{font-family:"Bringbold",Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.4rem,9vw,4.5rem);margin-bottom:16px}
+h2{font-size:clamp(2rem,7vw,3rem);color:var(--white);margin-bottom:16px}
+button,.btn{font:inherit;cursor:pointer;display:inline-block;border-radius:99px;
+  padding:12px 30px;border:2px solid var(--white);text-decoration:none}
+.btn,.gold{background:var(--white);color:var(--deep);font-weight:bold}
+.link{background:none;border:0;color:var(--white);text-decoration:underline;margin-top:24px}
+:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+
+#envelope{width:min(90vw,420px);aspect-ratio:3/2;position:relative;border:2px solid var(--white);
+  border-radius:6px;background:var(--red);padding:0;box-shadow:0 20px 50px #0007}
+#flap{position:absolute;inset:0 0 40% 0;background:var(--white);transform-origin:top;
+  clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s}
+#seal{position:absolute;top:60%;left:50%;translate:-50% -50%;width:74px;height:74px;border-radius:50%;
+  background:var(--deep);border:3px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:2rem}
+#envelope.open #flap{transform:rotateX(180deg)}
+.hint{margin-top:20px}
+
+.card{width:min(100%,520px);padding:44px 30px;border:2px solid var(--white);
+  outline:1px solid var(--gold);outline-offset:-10px;border-radius:8px;background:var(--red);
+  box-shadow:0 20px 50px #0007;animation:rise .6s ease-out}
+.card p{margin-bottom:16px}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="intro">
+  <h1>For my wife</h1>
+  <button id="envelope" aria-label="Open your Christmas card">
+    <span id="flap"></span><span id="seal">&#10022;</span>
+  </button>
+  <p class="hint">Tap the envelope to open it</p>
+</section>
+
+<section id="card" class="card" hidden>
+  <h2>Merry Christmas</h2>
+  <!-- Write your message here -->
+  <p>This year I wanted to give you something nobody else in the world has.</p>
+  <p>So I made you a game.</p>
+  <p>All my love,<br>Your husband</p>
+  <button id="next" class="gold">Show me my present</button>
+</section>
+
+<section id="gift" class="card" hidden>
+  <h2>Your present</h2>
+  <p>A game, made just for you.</p>
+  <a class="btn" href="PASTE_DOWNLOAD_LINK_HERE">Download your game</a><br>
+  <button id="again" class="link">Read my card again</button>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const show = id => ["intro","card","gift"].forEach(s => $(s).hidden = s !== id);
+const KEY = "xmas-card-seen";
+
+// Add ?reset to the address to see the envelope again while testing
+try {
+  if (location.search.includes("reset")) localStorage.removeItem(KEY);
+  if (localStorage.getItem(KEY)) show("gift");
+} catch (e) {}
+
+$("envelope").onclick = () => {
+  $("envelope").classList.add("open");
+  setTimeout(() => show("card"), 800);
+};
+$("next").onclick = () => {
+  try { localStorage.setItem(KEY, "1"); } catch (e) {}
+  show("gift");
+};
+$("again").onclick = () => show("card");
+</script>
+</body>
+</html>
